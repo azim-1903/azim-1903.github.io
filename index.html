@@ -1,264 +1,220 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Azim Harun | Software Developer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Azim Harun — Software Developer from Malaysia. Java, Spring Boot, Angular, Python.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #1a1a1a;
-            color: #f0f0f0;
-        }
-        .text-custom-light-gray {
-            color: #d1d5db; /* A slightly off-white color */
-        }
-        .text-custom-accent {
-            color: #b0bec5;
-        }
-        .bg-custom-card {
-            background-color: #a9b4c2;
-        }
-        .bg-custom-dark-card {
-            background-color: #2c2c2c;
-        }
-        .font-black-custom {
-            font-weight: 900;
-        }
-        .tracking-tighter-custom {
-            letter-spacing: -0.05em;
-        }
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .form-input {
-            background-color: transparent;
-            border: none;
-            border-bottom: 1px solid #4b5563;
-            color: #f0f0f0;
-            width: 100%;
-            padding: 0.5rem 0;
-        }
-        .form-input:focus {
-            outline: none;
-            border-bottom-color: #b0bec5;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script>
+        // Apply saved theme before paint (default: dark)
+        (function () {
+            var saved = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', saved || 'dark');
+            document.documentElement.classList.add('js');
+        })();
+    </script>
 </head>
-<body class="antialiased">
+<body>
+    <div class="bg-blob blob-1" aria-hidden="true"></div>
+    <div class="bg-blob blob-2" aria-hidden="true"></div>
 
-<!-- Header -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-opacity-80 bg-[#1a1a1a] backdrop-blur-sm">
-    <div class="container mx-auto px-6 py-4">
-        <div class="flex items-center justify-between">
-            <a href="#" class="text-xl font-bold tracking-tight">My <span
-                    class="text-custom-accent">Portfolio</span></a>
-            <nav class="hidden md:flex items-center space-x-8">
-                <a href="#home" class="hover:text-custom-accent transition-colors">Home</a>
-                <a href="#about" class="hover:text-custom-accent transition-colors">About</a>
-                <a href="#work" class="hover:text-custom-accent transition-colors">Work</a>
-                <a href="#contact" class="hover:text-custom-accent transition-colors">Contact</a>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#home" class="logo">My <span>Portfolio</span></a>
+            <nav class="nav" id="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#contact">Contact</a>
             </nav>
-            <div class="flex items-center space-x-4">
-                <a href="https://github.com/azim-1903" target="_blank" rel="noopener noreferrer"
-                   class="text-gray-400 hover:text-white transition-colors">
-                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill-rule="evenodd"
-                              d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"
-                              clip-rule="evenodd"/>
-                    </svg>
+            <div class="nav-actions">
+                <a href="https://github.com/azim-1903" target="_blank" rel="noopener noreferrer" class="icon-btn social" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.110-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.030 1.595 1.030 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
                 </a>
-                <a href="https://www.linkedin.com/in/azim-harun-3900ab255/" target="_blank" rel="noopener noreferrer"
-                   class="text-gray-400 hover:text-white transition-colors">
-                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.447 20.452H16.89v-5.569c0-1.328-.025-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.345V9h3.412v1.561h.047c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.266 2.37 4.266 5.455v6.288zM5.337 7.433a1.988 1.988 0 01-1.983-1.994c0-1.1.888-1.993 1.983-1.993 1.096 0 1.983.893 1.983 1.993 0 1.101-.887 1.994-1.983 1.994zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/>
-                    </svg>
+                <a href="https://www.linkedin.com/in/azim-harun-3900ab255/" target="_blank" rel="noopener noreferrer" class="icon-btn social" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H16.89v-5.569c0-1.328-.025-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.345V9h3.412v1.561h.047c.476-.9 1.637-1.852 3.37-1.852 3.602 0 4.266 2.37 4.266 5.455v6.288zM5.337 7.433a1.988 1.988 0 01-1.983-1.994c0-1.1.888-1.993 1.983-1.993 1.096 0 1.983.893 1.983 1.993 0 1.101-.887 1.994-1.983 1.994zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>
                 </a>
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+                <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+                    <span></span><span></span>
+                </button>
             </div>
         </div>
-    </div>
-</header>
+    </header>
 
-<main class="pt-24">
-    <!-- Hero Section -->
-    <section id="home" class="container mx-auto px-6 py-16 md:py-24">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="text-center md:text-left">
-                <p class="text-lg text-custom-light-gray mb-2">Hello, I'm Azim Harun,</p>
-                <h1 class="text-5xl md:text-7xl font-black-custom tracking-tighter-custom leading-tight">
-                    <span class="text-custom-accent">Software </span> Developer
-                </h1>
-                <a href="#contact"
-                   class="mt-8 inline-block bg-white text-gray-900 font-semibold py-3 px-8 rounded-lg hover:bg-gray-200 transition-all transform hover:scale-105">
-                    Contact Me
-                </a>
-            </div>
-            <div class="flex justify-center">
-                <div class="bg-custom-card p-2 rounded-3xl shadow-2xl max-w-sm">
-                    <img src="assets/picture/azim.jpg" alt="Azim Harun Portrait" class="rounded-2xl w-full">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-24 bg-opacity-50 fade-in">
-        <div class="container mx-auto px-6">
-            <div class="flex items-center mb-8">
-                <h2 class="text-4xl font-bold tracking-tighter-custom mr-4">about</h2>
-                <div class="flex-grow h-px bg-gray-600"></div>
-            </div>
-            <p class="text-custom-light-gray leading-relaxed text-justify">
-                A passionate Junior Developer who enjoys turning ideas into functional and meaningful software. I
-                started my journey in tech with a curiosity for how systems work behind the scenes — and now, I’m
-                focused on building clean, efficient, and user-friendly applications.
-
-                During my internship at MHNEXUS Sdn Bhd, I worked on the Healthcare Information Exchange (HIE) system
-                under the Ministry of Health Malaysia, where I helped develop dashboards, process healthcare data with
-                Python, and create intuitive UIs using Angular and Tailwind CSS.
-
-                Currently, I’m involved in maintaining and improving the Blood Bank Information System (BBIS) — a
-                nationwide system that’s been live since 2018 — by fixing bugs and enhancing existing features using
-                Java, Spring Boot, and PostgreSQL.
-
-                I’m passionate about continuous learning and exploring both backend development and data-driven
-                projects.
-            </p>
-        </div>
-    </section>
-
-    <!-- Work/Portfolio Section -->
-    <div class="container mx-auto px-6">
-        <div class="flex items-center mb-8">
-            <h2 class="text-4xl font-bold tracking-tighter-custom mr-4">work</h2>
-            <div class="flex-grow h-px bg-gray-600"></div>
-        </div>
-        <p class="text-custom-light-gray leading-relaxed text-justify mb-12">
-            Here are some of the real-world projects I’ve worked on, focusing on web development,
-            backend systems, and data visualization.
-        </p>
-
-        <!-- Projects Grid -->
-        <div id="project-grid" class="grid md:grid-cols-2 gap-10">
-            <!-- Project 1: BBIS -->
-            <div class="bg-custom-dark-card rounded-xl overflow-hidden group hover:shadow-lg transition">
-                <div class="p-6">
-                    <h3 class="text-2xl font-bold">Blood Bank Information System (BBISv2)</h3>
-                    <p class="text-custom-light-gray mt-2">
-                        A nationwide digital system under the Ministry of Health Malaysia for managing
-                        blood donation, stock, and transfusion processes efficiently and securely.
-                    </p>
-                </div>
-                <div class="p-6">
-                    <h4 class="font-semibold mb-2 text-custom-accent">Role</h4>
-                    <p class="text-sm text-custom-light-gray mb-4">Junior Developer / System Support</p>
-                    <ul class="list-disc list-inside text-custom-light-gray text-sm space-y-2">
-                        <li>Performed bug fixing and system maintenance on the live system (go-live since 2018).
-                        </li>
-                        <li>Improved backend logic using Java 8, Spring Boot, and PostgreSQL.</li>
-                        <li>Supported frontend modules built with AngularJS, Bootstrap, and Kendo UI.</li>
-                    </ul>
-                    <p class="mt-4 text-xs text-gray-400">
-                        <strong>Tech Stack:</strong> Java 8, Spring Boot, PostgreSQL, AngularJS, Bootstrap, Kendo
-                        UI, jQuery, Maven, Git
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 2: HIE -->
-            <div class="bg-custom-dark-card rounded-xl overflow-hidden group hover:shadow-lg transition">
-                <div class="p-6">
-                    <h3 class="text-2xl font-bold">Healthcare Information Exchange (HIE) System</h3>
-                    <p class="text-custom-light-gray mt-2">
-                        A system enabling secure medical data exchange between hospitals and clinics under
-                        the Ministry of Health Malaysia.
-                    </p>
-                </div>
-                <div class="p-6">
-                    <h4 class="font-semibold mb-2 text-custom-accent">Role</h4>
-                    <p class="text-sm text-custom-light-gray mb-4">Programmer Intern</p>
-                    <ul class="list-disc list-inside text-custom-light-gray text-sm space-y-2">
-                        <li>Developed frontend modules using Angular 14, Angular Material, and Tailwind CSS.</li>
-                        <li>Integrated Keycloak for authentication and FHIR (fhirpath) for healthcare data
-                            standards.
-                        </li>
-                        <li>Created Tableau dashboards and processed data using Python (ETL & analytics).</li>
-                    </ul>
-                    <p class="mt-4 text-xs text-gray-400">
-                        <strong>Tech Stack:</strong> Angular 14, Angular Material, Tailwind CSS, IgniteUI, Python,
-                        Tableau, REST APIs, Keycloak, Git
-                    </p>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 fade-in">
-            <div class="container mx-auto px-6">
-                <div class="flex items-center mb-8">
-                    <h2 class="text-4xl font-bold tracking-tighter-custom mr-4">contact</h2>
-                    <div class="flex-grow h-px bg-gray-600"></div>
-                </div>
-                <p class="text-custom-light-gray leading-relaxed mb-12">
-                    I’m always open to new opportunities, collaborations, or simply connecting with fellow developers.
-                    Feel free to drop me a message or reach out through any of the platforms below 👇
+    <main>
+        <!-- Hero -->
+        <section id="home" class="hero container">
+            <div class="hero-text">
+                <p class="eyebrow reveal">👋 Hello, I'm Azim Harun,</p>
+                <h1 class="hero-title reveal"><span class="gradient-text">Software</span> Developer</h1>
+                <p class="hero-sub reveal">
+                    Junior Developer turning ideas into clean, efficient and user-friendly software —
+                    from healthcare data platforms to nationwide systems.
                 </p>
-
-                <div class="space-y-4">
-                    <p><strong>Email:</strong> <a href="mailto:azimharun28@gmail.com"
-                                                  class="text-custom-accent hover:underline">azimharun28@gmail.com</a>
-                    </p>
-                    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/azim-harun-3900ab255/"
-                                                     target="_blank" class="text-custom-accent hover:underline">linkedin.com/in/azim-harun</a>
-                    </p>
-                    <p><strong>GitHub:</strong> <a href="https://github.com/azim-1903" target="_blank"
-                                                   class="text-custom-accent hover:underline">github.com/azim-1903</a>
-                    </p>
-                    <p><strong>Location:</strong> Malaysia</p>
+                <div class="hero-cta reveal">
+                    <a href="#contact" class="btn btn-primary">Contact Me</a>
+                    <a href="#work" class="btn btn-ghost">View my work</a>
+                </div>
+            </div>
+            <div class="hero-photo reveal">
+                <div class="photo-frame">
+                    <img src="assets/picture/azim-900.jpg" alt="Azim Harun Portrait" width="900" height="1200">
+                </div>
+                <div class="photo-badge">
+                    <span class="dot" aria-hidden="true"></span>
+                    Based in Malaysia
                 </div>
             </div>
         </section>
-    </div>
 
-</main>
+        <!-- About -->
+        <section id="about" class="section container">
+            <div class="section-head reveal">
+                <span class="section-num">01</span>
+                <h2>about</h2>
+                <span class="section-line" aria-hidden="true"></span>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>A passionate Junior Developer who enjoys turning ideas into functional and meaningful software. I
+                        started my journey in tech with a curiosity for how systems work behind the scenes — and now, I’m
+                        focused on building clean, efficient, and user-friendly applications.</p>
+                    <p>During my internship at MHNEXUS Sdn Bhd, I worked on the Healthcare Information Exchange (HIE) system
+                        under the Ministry of Health Malaysia, where I helped develop dashboards, process healthcare data with
+                        Python, and create intuitive UIs using Angular and Tailwind CSS.</p>
+                    <p>Currently, I’m involved in maintaining and improving the Blood Bank Information System (BBIS) — a
+                        nationwide system that’s been live since 2018 — by fixing bugs and enhancing existing features using
+                        Java, Spring Boot, and PostgreSQL.</p>
+                    <p>I’m passionate about continuous learning and exploring both backend development and data-driven
+                        projects.</p>
+                </div>
+                <div class="card reveal">
+                    <h3 class="card-label">Tech I work with</h3>
+                    <ul class="chips">
+                        <li>Java</li>
+                        <li>Spring Boot</li>
+                        <li>PostgreSQL</li>
+                        <li>Angular</li>
+                        <li>AngularJS</li>
+                        <li>Tailwind CSS</li>
+                        <li>Python</li>
+                        <li>Tableau</li>
+                        <li>Keycloak</li>
+                        <li>Git</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-<!-- Footer -->
-<footer class="py-8 mt-16 border-t border-gray-800">
-    <div class="container mx-auto px-6 text-center text-gray-500">
-        <p>&copy; 2025 Azim Harun. All Rights Reserved.</p>
-    </div>
-</footer>
+        <!-- Work -->
+        <section id="work" class="section container">
+            <div class="section-head reveal">
+                <span class="section-num">02</span>
+                <h2>work</h2>
+                <span class="section-line" aria-hidden="true"></span>
+            </div>
+            <p class="section-intro reveal">
+                Here are some of the real-world projects I’ve worked on, focusing on web development,
+                backend systems, and data visualization.
+            </p>
 
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const fadeInElements = document.querySelectorAll('.fade-in');
+            <div class="project-grid">
+                <!-- Project 1: BBIS -->
+                <article class="card project reveal">
+                    <div class="project-top">
+                        <span class="project-icon" aria-hidden="true">🩸</span>
+                        <span class="role-pill">Junior Developer / System Support</span>
+                    </div>
+                    <h3>Blood Bank Information System (BBISv2)</h3>
+                    <p class="project-desc">
+                        A nationwide digital system under the Ministry of Health Malaysia for managing
+                        blood donation, stock, and transfusion processes efficiently and securely.
+                    </p>
+                    <ul class="project-points">
+                        <li>Performed bug fixing and system maintenance on the live system (go-live since 2018).</li>
+                        <li>Improved backend logic using Java 8, Spring Boot, and PostgreSQL.</li>
+                        <li>Supported frontend modules built with AngularJS, Bootstrap, and Kendo UI.</li>
+                    </ul>
+                    <div class="stack">
+                        <span class="stack-label">Tech Stack</span>
+                        <ul class="tags">
+                            <li>Java 8</li><li>Spring Boot</li><li>PostgreSQL</li><li>AngularJS</li><li>Bootstrap</li>
+                            <li>Kendo UI</li><li>jQuery</li><li>Maven</li><li>Git</li>
+                        </ul>
+                    </div>
+                </article>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
+                <!-- Project 2: HIE -->
+                <article class="card project reveal">
+                    <div class="project-top">
+                        <span class="project-icon" aria-hidden="true">🏥</span>
+                        <span class="role-pill">Programmer Intern</span>
+                    </div>
+                    <h3>Healthcare Information Exchange (HIE) System</h3>
+                    <p class="project-desc">
+                        A system enabling secure medical data exchange between hospitals and clinics under
+                        the Ministry of Health Malaysia.
+                    </p>
+                    <ul class="project-points">
+                        <li>Developed frontend modules using Angular 14, Angular Material, and Tailwind CSS.</li>
+                        <li>Integrated Keycloak for authentication and FHIR (fhirpath) for healthcare data standards.</li>
+                        <li>Created Tableau dashboards and processed data using Python (ETL &amp; analytics).</li>
+                    </ul>
+                    <div class="stack">
+                        <span class="stack-label">Tech Stack</span>
+                        <ul class="tags">
+                            <li>Angular 14</li><li>Angular Material</li><li>Tailwind CSS</li><li>IgniteUI</li><li>Python</li>
+                            <li>Tableau</li><li>REST APIs</li><li>Keycloak</li><li>Git</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-        fadeInElements.forEach(el => {
-            observer.observe(el);
-        });
-    });
-</script>
+        <!-- Contact -->
+        <section id="contact" class="section container">
+            <div class="card contact-card reveal">
+                <span class="section-num">03 — contact</span>
+                <h2>Let's connect</h2>
+                <p>
+                    I’m always open to new opportunities, collaborations, or simply connecting with fellow developers.
+                    Feel free to drop me a message or reach out through any of the platforms below 👇
+                </p>
+                <a href="mailto:azimharun28@gmail.com" class="btn btn-primary">azimharun28@gmail.com</a>
+
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/azim-harun-3900ab255/" target="_blank" rel="noopener noreferrer">linkedin.com/in/azim-harun</a>
+                    </li>
+                    <li>
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com/azim-1903" target="_blank" rel="noopener noreferrer">github.com/azim-1903</a>
+                    </li>
+                    <li>
+                        <span class="contact-label">Location</span>
+                        <span>Malaysia</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year">2025</span> Azim Harun. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=4"></script>
 </body>
 </html>
